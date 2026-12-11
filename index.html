@@ -55,6 +55,23 @@
 @media (max-width:540px){.finale{padding:10px}.finale-stage{height:205px}.finale-cast{gap:8px}.finale-actor svg{width:62px;height:80px}.finale-actor strong{font-size:10px;padding:2px 5px}.finale-quotes{grid-template-columns:1fr}.finale-quote{padding:7px 9px;font-size:12px}.finale-body{padding:14px}.finale-body h2{font-size:25px}.finale-buttons{gap:7px}.finale-buttons .action{min-height:42px;padding:11px 12px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.finale.open .finale-curtain{animation:none!important;transform:scaleX(.08)!important}.finale-actor{animation:none!important}}
 
+
+/* V6: Approved Teatro 21 portraits, using the existing game and finale. */
+.portrait .actor-portrait,.cast-avatar .actor-portrait,.finale-actor .actor-portrait{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #0007)}
+.portrait .actor-portrait{animation:portrait-enter .38s ease-out both}
+@keyframes portrait-enter{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.finale-actor .actor-portrait{width:clamp(72px,16vw,135px);height:clamp(100px,21vw,175px)}
+.finale-actor .actor-portrait[data-character="sherlock"]{animation:detective-look 2.8s 1.4s ease-in-out both;transform-origin:50% 85%}
+.finale-actor .actor-portrait[data-character="watson"]{animation:watson-shake 1.25s 1.7s ease-in-out both;transform-origin:50% 85%}
+.finale-actor .actor-portrait[data-character="dracula"]{animation:dracula-bow 1.5s 1.4s ease-in-out both;transform-origin:50% 90%}
+.finale-actor .actor-portrait[data-character="adam"]{animation:adam-emerge 2s .9s ease-out both}
+@keyframes detective-look{0%,100%{transform:rotate(0)}45%{transform:rotate(-4deg)}}
+@keyframes watson-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}65%{transform:rotate(4deg)}}
+@keyframes dracula-bow{0%,100%{transform:scale(1)}45%{transform:scale(1.09) translateY(-4px)}}
+@keyframes adam-emerge{0%{opacity:.25;filter:brightness(.5)}100%{opacity:1;filter:brightness(1)}}
+@media(max-width:540px){.finale-cast{gap:4px;padding:0 6px}.finale-actor{min-width:0;flex:0 1 24%}.finale-actor .actor-portrait{width:100%;max-width:84px;height:112px}.finale-actor strong{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.actor-portrait{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -190,7 +207,7 @@
   <div class="cast-grid" id="cast-grid"></div>
 </section>
 </main>
-<footer class="foot"><div>Un piccolo gioco ispirato alla commedia <strong>Sherlock Holmes e il segreto del Conte Dracula</strong> · Teatro 21</div><div>Illustrazioni cartoon sperimentali, non riproduzioni fotografiche degli attori · Nessun tracciamento, nessun dato richiesto.</div><div><a href="https://www.teatro.it/spettacoli/sherlock-holmes-e-il-segreto-del-conte-dracula" target="_blank" rel="noopener noreferrer">Scopri lo spettacolo e le prossime date</a></div></footer>
+<footer class="foot"><div>Un piccolo gioco ispirato alla commedia <strong>Sherlock Holmes e il segreto del Conte Dracula</strong> · Teatro 21</div><div>Ritratti fumettistici ispirati alle immagini di scena di Teatro 21 · Nessun tracciamento, nessun dato richiesto.</div><div><a href="https://www.teatro.it/spettacoli/sherlock-holmes-e-il-segreto-del-conte-dracula" target="_blank" rel="noopener noreferrer">Scopri lo spettacolo e le prossime date</a></div></footer>
 </div>
 
 <!-- FINALE V3: una vera scena animata dopo il terzo indizio. -->
@@ -217,12 +234,13 @@
     <button class="action secondary" type="button" id="finale-share">Condividi il mistero</button>
     <button class="action secondary" type="button" id="finale-close">Torna alla stanza</button>
    </div>
-   <p class="finale-small">Niente spoiler sulla commedia · Caricature sperimentali</p>
+   <p class="finale-small">Niente spoiler sulla commedia · I protagonisti di Teatro 21</p>
   </div>
  </div>
 </section>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="portraits-v6.js"></script>
 <script>
 'use strict';
 const config = {showUrl:'https://www.teatro.it/spettacoli/sherlock-holmes-e-il-segreto-del-conte-dracula'};
@@ -233,6 +251,8 @@ const characters = [
  {id:'adam',name:'Adam',role:'Presenza enigmatica',coat:'#171b21',hat:'none',hair:'#555',quote:'«Ogni indizio conduce a una porta. Non tutte le porte andrebbero aperte.»'}
 ];
 function avatar(c) {
+ const approved=window.TEATRO21_PORTRAITS?.[c.id];
+ if(approved)return '<img class="actor-portrait" data-character="'+c.id+'" src="'+approved+'" alt="" decoding="async" draggable="false">';
  if(c.id==='adam'){
   return `<svg viewBox="0 0 120 148" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
    <path d="M12 146 Q12 113 37 105 L52 99 L69 99 L86 105 Q112 114 111 146Z" fill="#171b21" stroke="#131116" stroke-width="4"/>
