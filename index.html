@@ -22,6 +22,39 @@
 @media (max-width:760px){.shell{padding:0 12px}.hero{padding-top:2px}.hero h1{font-size:clamp(33px,10vw,62px)}.under-board{grid-template-columns:1fr}.log{border-left:0;border-top:1px solid var(--stroke);padding:13px 15px}.log-list{flex-direction:row;flex-wrap:wrap;gap:8px 16px}.dialogue{padding:12px 15px}.portrait,.portrait svg{width:65px;min-width:65px;height:76px}.cast-grid{grid-template-columns:repeat(2,1fr)}.cast-box{padding:15px}.brand-caption{display:none}.top-tag{font-size:10px;padding:7px}.board-top{padding:12px}.stage-hint{bottom:4%;padding:5px 9px}.paper{border-width:5px;padding:15px;outline-width:2px}.paper p{margin-bottom:12px}.paper h2{margin:8px 0}.action{padding:11px 17px}.paper .small{letter-spacing:.12em}}
 @media (max-width:410px){.cast-grid{gap:7px}.cast-btn{padding:7px;gap:6px}.cast-avatar,.cast-avatar svg{width:43px;height:52px}.cast-btn b{font-size:12px}.cast-btn small{font-size:10px}.stage-hint{font-size:10px}.log-list{gap:6px}.log-item{font-size:11px}.topbar{padding-top:14px}.hero h1{margin-top:8px}.hero p{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* EPILOGO TEATRALE V3 — non modifica il gioco già approvato. */
+.finale{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:clamp(12px,3vw,28px);background:#090610f0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);overscroll-behavior:contain}
+.finale[hidden]{display:none}
+.finale-panel{width:min(100%,830px);max-height:min(94dvh,960px);overflow-y:auto;position:relative;margin:auto;background:#201222;border:3px solid #d5a85d;border-radius:17px;box-shadow:0 0 0 7px #3b1928,0 30px 100px #000d;color:#fff4db;text-align:center}
+.finale-stage{position:relative;height:clamp(210px,37vh,320px);overflow:hidden;background:radial-gradient(ellipse at 50% 27%,#9f4d45 0%,#4a1d32 33%,#1d1025 82%);border-bottom:4px solid #cfa45a}
+.finale-stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 14%,#d1ae6b25 14.3%,transparent 14.7%);opacity:.45}
+.finale-moon{position:absolute;left:50%;top:24px;width:66px;height:66px;transform:translateX(-50%);border-radius:50%;background:#ffe5a7;box-shadow:0 0 34px 14px #fbc97b88}
+.finale-cast{position:absolute;inset:auto 0 15px;display:flex;align-items:end;justify-content:center;gap:clamp(10px,4vw,36px);z-index:2;padding:0 12px}
+.finale-actor{display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 10px 6px #0009);animation:finale-arrival .65s backwards ease-out}
+.finale-actor:nth-child(2){animation-delay:.2s}.finale-actor:nth-child(3){animation-delay:.37s}.finale-actor:nth-child(4){animation-delay:.54s}
+.finale-actor svg{width:clamp(60px,13vw,115px);height:clamp(76px,16vw,144px)}
+.finale-actor strong{font-size:clamp(11px,1.9vw,15px);font-weight:normal;color:#ffe4a3;background:#1f1026d9;border:1px solid #d0a65e91;border-radius:12px;padding:2px 9px;margin-top:-3px}
+.finale-curtain{position:absolute;top:0;bottom:0;width:51%;z-index:5;pointer-events:none;background:repeating-linear-gradient(90deg,#360b1f 0,#841e39 22px,#4c1127 46px,#a52b46 62px,#4b0d27 81px);box-shadow:inset 0 0 33px #1a0717,0 0 16px #050409;}
+.finale-curtain.left{left:0;transform-origin:left center}.finale-curtain.right{right:0;transform-origin:right center}
+.finale.open .finale-curtain.left{animation:finale-open-left 1.15s ease-in-out .2s both}
+.finale.open .finale-curtain.right{animation:finale-open-right 1.15s ease-in-out .2s both}
+@keyframes finale-open-left{from{transform:scaleX(1)}to{transform:scaleX(.08)}}
+@keyframes finale-open-right{from{transform:scaleX(1)}to{transform:scaleX(.08)}}
+@keyframes finale-arrival{from{opacity:0;transform:translateY(40px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.finale-body{padding:clamp(15px,3vw,27px);background:radial-gradient(ellipse at 50% -50%,#5f2334,#241326 70%)}
+.finale-kicker{font-size:11px;letter-spacing:.2em;color:#e5bc69;text-transform:uppercase;margin-bottom:8px}
+.finale-body h2{font-size:clamp(26px,4.5vw,39px);line-height:1.08;margin:0 0 11px;font-weight:normal;color:#ffdfa0}
+.finale-body p{font-size:clamp(13px,1.9vw,16px);line-height:1.5;margin:0 auto 13px;max-width:650px;color:#f4dfd5}
+.finale-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:680px;margin:9px auto 16px}
+.finale-quote{padding:8px 10px;border:1px solid #ac795450;border-radius:9px;background:#120a1a99;text-align:left;font-size:clamp(11px,1.5vw,13px);line-height:1.35;color:#e9dfd9}
+.finale-quote b{color:#ffd27c;font-weight:normal}
+.finale-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:8px}
+.finale-buttons .action{padding:12px 17px;font-size:13px}
+.finale-small{font-size:11px!important;color:#cbb6bf!important;margin-top:11px!important;margin-bottom:0!important}
+@media (max-width:540px){.finale{padding:10px}.finale-stage{height:205px}.finale-cast{gap:8px}.finale-actor svg{width:62px;height:80px}.finale-actor strong{font-size:10px;padding:2px 5px}.finale-quotes{grid-template-columns:1fr}.finale-quote:nth-child(n+3){display:none}.finale-body{padding:14px}.finale-body h2{font-size:25px}.finale-buttons{gap:7px}.finale-buttons .action{min-height:42px;padding:11px 12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.finale.open .finale-curtain{animation:none!important;transform:scaleX(.08)!important}.finale-actor{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -159,6 +192,36 @@
 </main>
 <footer class="foot"><div>Un piccolo gioco ispirato alla commedia <strong>Sherlock Holmes e il segreto del Conte Dracula</strong> · Teatro 21</div><div>Illustrazioni cartoon sperimentali, non riproduzioni fotografiche degli attori · Nessun tracciamento, nessun dato richiesto.</div><div><a href="https://www.teatro.it/spettacoli/sherlock-holmes-e-il-segreto-del-conte-dracula" target="_blank" rel="noopener noreferrer">Scopri lo spettacolo e le prossime date</a></div></footer>
 </div>
+
+<!-- FINALE V3: una vera scena animata dopo il terzo indizio. -->
+<section class="finale" id="finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" hidden>
+ <div class="finale-panel">
+  <div class="finale-stage" aria-hidden="true">
+   <div class="finale-moon"></div>
+   <div class="finale-cast" id="finale-cast"></div>
+   <div class="finale-curtain left"></div><div class="finale-curtain right"></div>
+  </div>
+  <div class="finale-body">
+   <div class="finale-kicker">TEATRO 21 · IL SIPARIO SI APRE!</div>
+   <h2 id="finale-title">Complimenti, investigatore! 🎭</h2>
+   <p>Hai trovato il simbolo, la chiave e la lettera: il mistero del sipario è risolto! Ma il vero segreto del Conte Dracula… <strong>si scopre soltanto a teatro.</strong></p>
+   <div class="finale-quotes">
+    <div class="finale-quote"><b>Sherlock:</b> «Elementare! L'avevo capito fin dall'inizio.»</div>
+    <div class="finale-quote"><b>Watson:</b> «Certo, dopo che ho trovato gli indizi io!»</div>
+    <div class="finale-quote"><b>Dracula:</b> «Signori, il prossimo mistero vi aspetta in platea.»</div>
+    <div class="finale-quote"><b>Sorcibald:</b> «Io non c'entro! ...vero?»</div>
+   </div>
+   <div class="finale-buttons">
+    <a class="action" id="finale-show" href="https://www.teatro.it/spettacoli/sherlock-holmes-e-il-segreto-del-conte-dracula" target="_blank" rel="noopener noreferrer">Scopri lo spettacolo</a>
+    <button class="action secondary" type="button" id="finale-replay">Gioca ancora ↺</button>
+    <button class="action secondary" type="button" id="finale-share">Condividi il mistero</button>
+    <button class="action secondary" type="button" id="finale-close">Torna alla stanza</button>
+   </div>
+   <p class="finale-small">Niente spoiler sulla commedia · Caricature sperimentali</p>
+  </div>
+ </div>
+</section>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -181,7 +244,7 @@ function speak(id,msg){const c=characters.find(x=>x.id===id)||characters[0];$('t
 function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(showToast.timeout);showToast.timeout=setTimeout(()=>t.classList.remove('show'),2800);}
 function setOverlay({tag,title,body,buttons,note,stars}){dialogWasOpened=true;lastFocus=document.activeElement;$('overlay-tag').textContent=tag;$('overlay-title').textContent=title;$('overlay-body').textContent=body;$('overlay-stars').textContent=stars||'✦ ✧ ✦';$('overlay-note').textContent=note||'';$('overlay-actions').innerHTML='';for(const b of buttons){let el=document.createElement(b.href?'a':'button');el.className='action'+(b.secondary?' secondary':'');el.textContent=b.label;if(b.href){el.href=b.href;el.target='_blank';el.rel='noopener noreferrer';}else{el.type='button';el.addEventListener('click',b.click);} $('overlay-actions').appendChild(el);}$('overlay').hidden=false;document.querySelector('#overlay-actions > *')?.focus();}
 function hideOverlay(){$('overlay').hidden=true;if(lastFocus?.focus)lastFocus.focus();}
-function startGame(){gameStarted=true;collected.clear();complete=false;['libro','candele','quadro'].forEach(id=>{$('item-'+id).classList.remove('complete');$('reveal-'+id).classList.remove('visible');document.querySelector('[data-object="'+id+'"]').classList.remove('found')});updateProgress();hideOverlay();speak('sherlock','«Benvenuto, investigatore! Trova tre indizi: un simbolo, una chiave e una lettera. Watson ha seguito una pista… ed è finito in cucina.»');$('scene-hint').textContent='Esplora la stanza: simbolo, chiave e lettera';}
+function startGame(){if(!$('finale').hidden)closeFinale();gameStarted=true;collected.clear();complete=false;['libro','candele','quadro'].forEach(id=>{$('item-'+id).classList.remove('complete');$('reveal-'+id).classList.remove('visible');document.querySelector('[data-object="'+id+'"]').classList.remove('found')});updateProgress();hideOverlay();speak('sherlock','«Benvenuto, investigatore! Trova tre indizi: un simbolo, una chiave e una lettera. Watson ha seguito una pista… ed è finito in cucina.»');$('scene-hint').textContent='Esplora la stanza: simbolo, chiave e lettera';}
 function updateProgress(){$('score').textContent=collected.size+' / 3 indizi';for(let i=0;i<3;i++)$('dot'+i).classList.toggle('on',i<collected.size);}
 const clues={
  libro:{title:'Il simbolo nascosto',speaker:'sherlock',message:'«Una stella dorata sul libro! Lo sospettavo. Più o meno. In realtà cercavo il segnalibro.»',text:'Sfogliando il vecchio volume scopri una stella dorata. È il primo indizio: qualcuno vuole attirare la tua attenzione sul teatro.'},
@@ -189,12 +252,30 @@ const clues={
  quadro:{title:'La lettera dietro il ritratto',speaker:'dracula',message:'«Leggere la corrispondenza altrui? Che maleducazione! Soprattutto quando non ricordo a chi l’ho scritta.»',text:'Dietro il quadro trovi una lettera sigillata. Si legge soltanto: «Il vero segreto si scopre quando si alza il sipario». Nessuno vuole spiegare il resto.'}
 };
 const redHerrings={tenda:{speaker:'sorcibald',msg:'«Dietro questa tenda? Nessuno! È soltanto la mia ombra… e non risponde alle domande.»'},orologio:{speaker:'watson',msg:'«L’orologio segna le cinque… oppure le quattro e venti. Sherlock dice che devo esercitarmi.»'},finestra:{speaker:'dracula',msg:'«Che splendida luna! Peccato per tutti questi investigatori che non sanno farsi gli affari propri.»'}};
-function onObject(id){if(!gameStarted){showToast('Prima premi “Comincia a indagare”.');return;}if(complete){showToast('Mistero già risolto! Puoi ricominciare.');return;}if(clues[id]){if(collected.has(id)){showToast('Questo indizio è già nel taccuino.');return;}collected.add(id);$('item-'+id).classList.add('complete');$('reveal-'+id).classList.add('visible');document.querySelector('[data-object="'+id+'"]').classList.add('found');updateProgress();const c=clues[id];speak(c.speaker,c.message);if(collected.size===3){complete=true;setOverlay({tag:'CASO RISOLTO · 3 SU 3',title:'Mistero risolto. O quasi!',body:'Hai trovato il simbolo, la chiave e la lettera! Sherlock si prende il merito, Watson giura di aver collaborato e Dracula propone un posto in prima fila. Il vero segreto? Si scopre solo a teatro, in Sherlock Holmes e il segreto del Conte Dracula.',stars:'✦ 🎭 ✦',note:'Mini avventura comica ispirata ai personaggi, senza svelare la trama.',buttons:[{label:'Scopri lo spettacolo',href:config.showUrl},{label:'Gioca ancora',secondary:true,click:startGame},{label:'Condividi il mistero',secondary:true,click:shareGame}]});}else{setOverlay({tag:'INDIZIO '+collected.size+' DI 3',title:c.title,body:c.text,buttons:[{label:'Continua a indagare',click:hideOverlay}],note:'Ancora '+(3-collected.size)+' indizi nascosti nella stanza…'});}}else{const h=redHerrings[id];if(h){speak(h.speaker,h.msg);showToast('Nessun indizio qui… forse.');}}}
+function onObject(id){if(!gameStarted){showToast('Prima premi “Comincia a indagare”.');return;}if(complete){showFinale();return;}if(clues[id]){if(collected.has(id)){showToast('Questo indizio è già nel taccuino.');return;}collected.add(id);$('item-'+id).classList.add('complete');$('reveal-'+id).classList.add('visible');document.querySelector('[data-object="'+id+'"]').classList.add('found');updateProgress();const c=clues[id];speak(c.speaker,c.message);if(collected.size===3){complete=true;showFinale();}else{setOverlay({tag:'INDIZIO '+collected.size+' DI 3',title:c.title,body:c.text,buttons:[{label:'Continua a indagare',click:hideOverlay}],note:'Ancora '+(3-collected.size)+' indizi nascosti nella stanza…'});}}else{const h=redHerrings[id];if(h){speak(h.speaker,h.msg);showToast('Nessun indizio qui… forse.');}}}
 for(const el of document.querySelectorAll('.findable')){el.addEventListener('click',()=>onObject(el.dataset.object));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onObject(el.dataset.object);}})}
 for(const el of document.querySelectorAll('[data-speaker]'))el.addEventListener('click',()=>{const c=characters.find(c=>c.id===el.dataset.speaker);speak(c.id);showToast(c.name+' ha detto la sua!');});
+
+function showFinale(){
+ const stage=$('finale');
+ $('finale-cast').innerHTML=characters.map(c=>'<div class="finale-actor">'+avatar(c)+'<strong>'+c.name+'</strong></div>').join('');
+ lastFocus=document.activeElement;
+ stage.hidden=false;
+ stage.classList.add('open');
+ $('finale-replay').focus({preventScroll:true});
+}
+function closeFinale(){
+ $('finale').hidden=true;
+ $('finale').classList.remove('open');
+ if(lastFocus && lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+$('finale-replay').addEventListener('click',()=>{closeFinale();startGame();});
+$('finale-close').addEventListener('click',closeFinale);
+$('finale-share').addEventListener('click',shareGame);
+
 $('start-btn').addEventListener('click',startGame);
 function shareGame(){const url=window.location.href.split('#')[0];const data={title:'Il mistero del sipario · Teatro 21',text:'Un simbolo, una chiave e una lettera… Riesci a risolvere Il mistero del sipario? 🎭 Gioca con Teatro 21!',url};if(navigator.share){navigator.share(data).catch(()=>{});}else if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(data.text+' '+data.url).then(()=>showToast('Link copiato!')).catch(()=>showToast('Condividi il link dalla barra degli indirizzi.'));}else{showToast('Copia il link dalla barra degli indirizzi per condividerlo.');}}
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('overlay').hidden===false&&gameStarted&&collected.size<3)hideOverlay();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('finale').hidden)closeFinale();else if(e.key==='Escape'&&$('overlay').hidden===false&&gameStarted&&collected.size<3)hideOverlay();});
 </script>
 </body>
 </html>
